@@ -1,7 +1,6 @@
 package vn.iotstar.entity;
 
 import java.io.Serializable;
-
 import jakarta.persistence.*;
 
 @Entity
@@ -17,6 +16,9 @@ public class Category implements Serializable {
     @Column(columnDefinition = "NVARCHAR(255)")
     private String categoryname;
 
+    @Column(length = 500)
+    private String image;
+
     @ManyToOne
     @JoinColumn(name = "userid")
     private User user;
@@ -31,8 +33,13 @@ public class Category implements Serializable {
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
+
     public String getCategoryname() { return categoryname; }
     public void setCategoryname(String categoryname) { this.categoryname = categoryname; }
+
+    public String getImage() { return image; }
+    public void setImage(String image) { this.image = image; }
+
     public User getUser() { return user; }
     public void setUser(User user) { this.user = user; }
 }

@@ -20,17 +20,18 @@ public class AuthFilter implements Filter {
 
         String path = req.getServletPath();
 
-        // ✅ Các URL public không cần login
         if (path.startsWith("/login") 
                 || path.startsWith("/register")
                 || path.startsWith("/logout")       // cho phép logout
                 || path.startsWith("/waiting")      // cho phép waiting xử lý điều hướng
                 || path.startsWith("/views/") 
                 || path.startsWith("/css")
-                || path.startsWith("/js")) {
+                || path.startsWith("/js")
+                || path.startsWith("/uploads")) {   // ✅ thêm dòng này
             chain.doFilter(request, response);
             return;
         }
+
 
         // ✅ Nếu chưa login thì bắt về login
         if (session == null || session.getAttribute("account") == null) {

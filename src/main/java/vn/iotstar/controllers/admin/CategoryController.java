@@ -1,9 +1,12 @@
 package vn.iotstar.controllers.admin;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.Paths;
 import java.util.List;
 
 import jakarta.servlet.*;
+import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 
@@ -14,6 +17,7 @@ import vn.iotstar.services.impl.CategoryServiceImpl;
 
 @SuppressWarnings("serial")
 @WebServlet(urlPatterns = {"/admin/categories","/manager/categories","/user/categories"})
+@MultipartConfig
 public class CategoryController extends HttpServlet {
 
     CategoryService cateService = new CategoryServiceImpl();
@@ -69,14 +73,31 @@ public class CategoryController extends HttpServlet {
 
         if ("add".equals(action)) {
             String name = req.getParameter("name");
+            Part filePart = req.getPart("image");
+
             Category c = new Category();
             c.setCategoryname(name);
-            c.setUser(u);  // gán user tạo
+            c.setUser(u);
+
+            // Upload file
+            if (filePart != null && filePart.getSize() > 0) {
+                String fileName = Paths.get(filePart.getSubmittedFileName()).getFileName().toString();
+                String uploadDir = req.getServletContext().getRealPath("/uploads");
+                File uploadFolder = new File(uploadDir);
+                if (!uploadFolder.exists()) uploadFolder.mkdir();
+
+                filePart.write(uploadDir + File.separator + fileName);
+                c.setImage(fileName);
+            }
+
             cateService.create(c);
             resp.sendRedirect(req.getRequestURI());
+
         } else if ("edit".equals(action)) {
             int id = Integer.parseInt(req.getParameter("id"));
             String name = req.getParameter("name");
+            Part filePart = req.getPart("image");
+
             Category c = cateService.findById(id);
 
             // nếu là manager thì chỉ cho sửa category của mình
@@ -84,7 +105,19 @@ public class CategoryController extends HttpServlet {
                 resp.sendRedirect(req.getContextPath() + "/waiting");
                 return;
             }
+
             c.setCategoryname(name);
+
+            if (filePart != null && filePart.getSize() > 0) {
+                String fileName = Paths.get(filePart.getSubmittedFileName()).getFileName().toString();
+                String uploadDir = getServletContext().getRealPath("") + "uploads";
+                File uploadFolder = new File(uploadDir);
+                if (!uploadFolder.exists()) uploadFolder.mkdir();
+
+                filePart.write(uploadDir + File.separator + fileName);
+                c.setImage(fileName);
+            }
+
             cateService.update(c);
             resp.sendRedirect(req.getRequestURI());
         }
