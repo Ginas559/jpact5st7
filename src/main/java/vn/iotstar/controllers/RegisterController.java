@@ -50,6 +50,9 @@ public class RegisterController extends HttpServlet {
         String fullname = req.getParameter("fullname");
         String phone = req.getParameter("phone");
 
+        // ✅ Lấy roleid từ form
+        int roleid = Integer.parseInt(req.getParameter("roleid"));
+
         UserService service = new UserServiceImpl();
         String alertMsg = "";
 
@@ -66,7 +69,9 @@ public class RegisterController extends HttpServlet {
             return;
         }
 
-        boolean isSuccess = service.register(username, password, email, fullname, phone);
+        // ✅ Truyền roleid xuống service
+        boolean isSuccess = service.register(username, password, email, fullname, phone, roleid);
+
         if (isSuccess) {
             resp.sendRedirect(req.getContextPath() + "/login");
         } else {
@@ -75,4 +80,5 @@ public class RegisterController extends HttpServlet {
             req.getRequestDispatcher("views/register.jsp").forward(req, resp);
         }
     }
+
 }

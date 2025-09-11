@@ -10,6 +10,8 @@
 
 	<h2>Manager Home</h2>
 	<a href="${pageContext.request.contextPath}/manager/categories">My Categories</a>
+	<br>
+	<a href="${pageContext.request.contextPath}/logout">Đăng xuất</a>
 	
 </body>
 </html>

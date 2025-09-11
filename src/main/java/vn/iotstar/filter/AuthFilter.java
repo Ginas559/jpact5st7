@@ -20,21 +20,25 @@ public class AuthFilter implements Filter {
 
         String path = req.getServletPath();
 
-        // Cho phép public URL
-        if (path.startsWith("/login") || path.startsWith("/register")
-                || path.startsWith("/views/") || path.startsWith("/css")
+        // ✅ Các URL public không cần login
+        if (path.startsWith("/login") 
+                || path.startsWith("/register")
+                || path.startsWith("/logout")       // cho phép logout
+                || path.startsWith("/waiting")      // cho phép waiting xử lý điều hướng
+                || path.startsWith("/views/") 
+                || path.startsWith("/css")
                 || path.startsWith("/js")) {
             chain.doFilter(request, response);
             return;
         }
 
-        // Nếu chưa login
+        // ✅ Nếu chưa login thì bắt về login
         if (session == null || session.getAttribute("account") == null) {
             resp.sendRedirect(req.getContextPath() + "/login");
             return;
         }
 
-        // Đã login → check role
+        // ✅ Đã login thì kiểm tra role
         User user = (User) session.getAttribute("account");
 
         if (user.getRoleid() == 3 && path.startsWith("/admin")) {
@@ -50,13 +54,6 @@ public class AuthFilter implements Filter {
             return;
         }
 
-        // Nếu truy cập /waiting thì cho phép
-        if (path.startsWith("/waiting")) {
-            chain.doFilter(request, response);
-            return;
-        }
-
-        // Không khớp role và URL → đưa về /login thay vì /waiting (tránh loop)
         resp.sendRedirect(req.getContextPath() + "/login");
     }
 }

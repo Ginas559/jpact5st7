@@ -31,7 +31,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public boolean register(String username, String password, String email, String fullname, String phone) {
+    public boolean register(String username, String password, String email, String fullname, String phone, int roleid) {
         if (userDao.checkExistUsername(username)) {
             return false;
         }
@@ -43,7 +43,7 @@ public class UserServiceImpl implements UserService {
         user.setFullname(fullname);
         user.setPassword(password);
         user.setAvatar(null);
-        user.setRoleid(1); // mặc định role user
+        user.setRoleid(roleid);
         user.setPhone(phone);
         user.setCreatedDate(date);
 

@@ -84,7 +84,9 @@ public class LoginController extends HttpServlet {
 
     private void saveRemeberMe(HttpServletResponse response, String username) {
         Cookie cookie = new Cookie("username", username);
-        cookie.setMaxAge(30 * 60);
+        cookie.setMaxAge(30 * 60); // sống 30 phút (1800 giây)
+        cookie.setPath("/");       // QUAN TRỌNG: set path gốc
         response.addCookie(cookie);
     }
+
 }

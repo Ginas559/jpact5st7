@@ -10,6 +10,8 @@
 
 	<h2>User Home</h2>
 	<a href="${pageContext.request.contextPath}/user/categories">All Categories</a>
-
+	<br>
+	<a href="${pageContext.request.contextPath}/logout">Đăng xuất</a>
+	
 </body>
 </html>

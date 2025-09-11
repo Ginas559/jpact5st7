@@ -3,6 +3,8 @@
 <html>
 <head><title>Categories</title></head>
 <body>
+<br>
+<a href="${pageContext.request.contextPath}/logout">Đăng xuất</a>
 <h2>Category List</h2>
 <a href="?action=add">Add new</a>
 <table border="1">
@@ -12,8 +14,10 @@
 <td>${c.id}</td>
 <td>${c.categoryname}</td>
 <td>
+
   <a href="?action=edit&id=${c.id}">Edit</a> |
   <a href="?action=delete&id=${c.id}">Delete</a>
+
 </td>
 </tr>
 </c:forEach>

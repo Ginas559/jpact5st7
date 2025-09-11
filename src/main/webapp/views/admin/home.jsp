@@ -11,5 +11,9 @@
 	<h2>Admin Home</h2>
 	<a href="${pageContext.request.contextPath}/admin/categories">Manage Categories</a>
 
+	<br>
+	<a href="${pageContext.request.contextPath}/logout">Đăng xuất</a>
+
+	
 </body>
 </html>
